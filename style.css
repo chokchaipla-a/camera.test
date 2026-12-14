@@ -1,0 +1,29 @@
+:root{--cream:#F8F4EA;--gold:#C6A15B;--ink:#1C1A17}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--cream);color:var(--ink);font-family:"Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif;display:flex;justify-content:center;padding:18px}
+main{width:100%;max-width:900px;border:6px solid var(--gold);outline:1px solid var(--ink);outline-offset:-12px;padding:34px 24px;text-align:center}
+h1,h2{font-family:Georgia,"Noto Serif Thai",serif;font-weight:400;margin:.4em 0}
+h1{font-size:clamp(28px,5vw,52px)}
+.sub{letter-spacing:.35em;color:#7a6231}
+button,.btn{font:inherit;font-size:20px;background:var(--gold);color:var(--ink);border:1px solid var(--ink);box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 0 4px var(--ink);padding:14px 30px;margin:8px;cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:var(--cream);box-shadow:none}
+button:disabled{opacity:.45;cursor:default}
+button.on{background:var(--ink);color:var(--gold)}
+input[type=text],input[type=password]{font:inherit;font-size:18px;padding:10px;border:1px solid var(--ink);background:#fff;width:min(320px,100%)}
+label{display:block;margin:12px 0}
+.screen{display:none}.screen.active{display:block}
+.stage{position:relative;max-width:720px;margin:0 auto;background:var(--ink);aspect-ratio:3/2;border:3px solid var(--gold)}
+.stage canvas,.stage video{width:100%;height:100%;object-fit:contain;display:block}
+.mirror{transform:scaleX(-1)}
+.count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:140px;color:#fff;text-shadow:0 0 12px #000}
+#preview{max-height:68vh;max-width:100%;border:1px solid var(--ink)}
+.msg{color:#9b1c1c;min-height:1.4em}
+.corner{margin-top:26px}
+pre{text-align:left;background:#fff;border:1px solid var(--ink);padding:10px;white-space:pre-wrap;max-height:220px;overflow:auto}
+#printArea{display:none}
+@media print{
+  body{display:block;padding:0;margin:0;background:#fff;min-height:0}
+  main{display:none}
+  #printArea{display:flex}
+  #printArea img{width:var(--pw);height:6in;display:block}
+}

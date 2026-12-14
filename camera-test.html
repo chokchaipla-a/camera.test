@@ -1,0 +1,28 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทดสอบกล้อง 60D</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h2>ทดสอบกล้อง Canon 60D</h2>
+<button id="c">1. เชื่อมต่อ</button><button id="l" disabled>2. ดูภาพสด</button><button id="s" disabled>3. สั่งถ่าย</button>
+<div class="stage"><canvas id="v"></canvas></div>
+<p id="r"></p><pre id="log"></pre><a href="index.html">กลับหน้าโฟโต้บูท</a>
+</main>
+<script type="module">
+import * as cam from './js/camera.js';
+const $ = id => document.getElementById(id);
+const log = m => $('log').textContent += new Date().toLocaleTimeString('th-TH') + '  ' + m + '\n';
+const fail = e => { console.error(e); log('ไม่ผ่าน: ' + (e.message || e)); };
+log('WebUSB: ' + (navigator.usb ? 'มี' : 'ไม่มี') + ' | headers: ' + (self.crossOriginIsolated ? 'ถูกต้อง' : 'ยังไม่ถูกต้อง'));
+$('c').onclick = async () => { try { log('กำลังเชื่อมต่อ...'); await cam.connect('60d'); log('ผ่าน: เชื่อมต่อแล้ว'); $('l').disabled = $('s').disabled = false; } catch (e) { fail(e); } };
+$('l').onclick = async () => { try { await cam.stopLive(); cam.startLive($('v'), fail); log('เริ่มภาพสด'); } catch (e) { fail(e); } };
+$('s').onclick = async () => {
+  $('s').disabled = $('l').disabled = true;
+  try {
+    const t = performance.now(); const f = await cam.capture();
+    const b = await createImageBitmap(f);
+    $('v').width = b.width; $('v').height = b.height; $('v').getContext('2d').drawImage(b, 0, 0);
+    log(`ผ่าน: ได้ ${f.name} ${b.width}×${b.height} (${(f.size/1e6).toFixed(1)} MB) ใช้ ${((performance.now()-t)/1000).toFixed(1)} วินาที`);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.textContent = 'ดาวน์โหลด ' + f.name;
+    $('r').replaceChildren(a);
+  } catch (e) { fail(e); }
+  $('s').disabled = $('l').disabled = false;
+};
+</script></body></html>

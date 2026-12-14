@@ -1,0 +1,53 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Booth</title><link rel="stylesheet" href="style.css"><style id="pageStyle"></style></head><body>
+<main>
+<section class="screen active" id="home">
+  <div class="sub">♡ WEDDING ♡</div><h1 id="eventName"></h1><div id="eventDate"></div>
+  <h2 class="sub">PHOTO BOOTH</h2><button id="startBtn">📸 เริ่มถ่าย</button>
+  <div class="corner"><button class="alt" id="adminBtn">⚙ Admin</button> <a href="camera-test.html">ทดสอบกล้อง</a></div>
+</section>
+<section class="screen" id="setup">
+  <h2>เลือกขนาดรูป</h2>
+  <button class="alt on" data-size="2x6">2×6 นิ้ว</button><button class="alt" data-size="4x6">4×6 นิ้ว</button>
+  <label>กล้อง <select id="camKind"><option value="60d">Canon 60D (USB)</option><option value="webcam">เว็บแคม</option><option value="demo">ภาพจำลอง (ลองหน้าจอ)</option></select></label>
+  <button id="goBtn">ถ่ายเลย</button><div class="msg" id="setupMsg"></div>
+</section>
+<section class="screen" id="shoot">
+  <h2 id="shotNo"></h2><div class="stage"><canvas id="live"></canvas><div class="count" id="count"></div></div>
+  <div class="msg" id="shootMsg"></div><button id="retryBtn" hidden>เชื่อมต่อกล้องใหม่</button>
+</section>
+<section class="screen" id="review">
+  <h2>ตัวอย่างรูปของคุณ</h2><canvas id="preview"></canvas><br>
+  <button class="alt" id="retakeBtn">ถ่ายใหม่</button><button id="useBtn">ใช้รูปนี้</button>
+</section>
+<section class="screen" id="pay">
+  <h2>สำหรับ Admin</h2>
+  <label>รหัส Admin <input type="password" id="pin"></label>
+  <label><input type="checkbox" id="paid"> รับเงินสดแล้ว</label>
+  <label>รหัสแขก <input type="text" id="guestCode" maxlength="12" autocomplete="off"></label>
+  <div class="msg" id="payMsg"></div>
+  <button class="alt" id="backBtn">กลับ</button><button id="confirmBtn">ยืนยัน</button>
+</section>
+<section class="screen" id="done">
+  <h2>เรียบร้อย ✨</h2><p>รหัสของคุณ: <strong id="doneCode"></strong></p>
+  <button id="printBtn">ปริ้นรูป</button><button id="saveBtn">บันทึก 4 ไฟล์</button>
+  <p>QR และอัปโหลด Google Drive จะเพิ่มในรอบถัดไป</p><button class="alt" id="homeBtn">กลับหน้าแรก</button>
+</section>
+<section class="screen" id="adminLogin">
+  <h2>เข้าสู่ Admin</h2>
+  <label>รหัส Admin <input type="password" id="loginPin" autocomplete="off"></label>
+  <div class="msg" id="loginMsg"></div>
+  <button class="alt" id="loginBack">กลับ</button><button id="loginBtn">เข้าสู่ระบบ</button>
+</section>
+<section class="screen" id="admin">
+  <h2>ตั้งค่างาน</h2>
+  <label>ชื่อบ่าวสาว <input type="text" id="sName"></label>
+  <label>วันงาน <input type="text" id="sDate"></label>
+  <label>รหัส Admin <input type="text" id="sPin"></label>
+  <label><input type="checkbox" id="sTwo"> ปริ้น 2×6 เป็น 2 แถบบนกระดาษ 4×6</label>
+  <button id="saveSettings">บันทึก</button>
+</section>
+</main>
+<div id="printArea"></div>
+<script type="module" src="js/app.js"></script>
+</body></html>
